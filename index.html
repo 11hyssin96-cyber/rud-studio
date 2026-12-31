@@ -606,21 +606,40 @@ dialog::backdrop{background:rgba(18,15,15,.55)}
 .supp{border-top:1px solid var(--line)}
 .supp-grid{display:grid;gap:14px}
 @media(min-width:760px){.supp-grid{gap:18px}}
-@media(min-width:900px){.supp-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}}
+@media(min-width:900px){.supp-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}.supp-grid>.sup-feat{grid-column:1 / -1}}
 .sup{min-width:0;border:1px solid var(--line);border-radius:3px;background:var(--white);overflow:hidden}
-.sup-feat{display:grid}
-@media(min-width:900px){.supp-grid>.sup-feat{grid-column:1 / -1;grid-template-columns:clamp(260px,27vw,340px) minmax(0,1fr)}}
-.sup-pane{display:flex;align-items:center;justify-content:center;min-width:0;background:var(--rose);border-bottom:1px solid var(--line2)}
-@media(min-width:900px){.sup-pane{border-bottom:0;border-right:1px solid var(--line2)}}
-.sup-thumb{position:relative;display:block;width:100%;aspect-ratio:1 / 1;overflow:hidden;line-height:0;background:var(--rose)}
-@media(max-width:899.98px){.sup-thumb{max-width:420px}}
+.sup-feat{display:grid;grid-template-areas:"pane" "proof" "body"}
+.sup-feat>.sup-pane{grid-area:pane}
+.sup-feat>.sup-proof{grid-area:proof}
+.sup-feat>.sup-body{grid-area:body;border-top:1px solid var(--line2)}
+@media(min-width:760px){.sup-feat{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"pane proof" "body body"}}
+@media(min-width:1180px){
+  .sup-feat{grid-template-columns:340px 380px minmax(0,1fr);grid-template-areas:"pane proof body"}
+  .sup-feat>.sup-body{border-top:0}
+}
+.sup-pane{display:flex;align-items:center;justify-content:center;min-width:0;padding:12px;background:var(--rose)}
+.sup-thumb{position:relative;display:block;width:100%;max-width:380px;aspect-ratio:1 / 1;overflow:hidden;line-height:0;border-radius:12px;background:var(--rose);box-shadow:0 6px 18px rgba(24,24,24,.10)}
 .sup-thumb img{display:block;width:100%;height:100%;object-fit:cover}
-.sup-thumb::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(24,24,24,.04);pointer-events:none;transition:box-shadow .2s}
+.sup-thumb::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(24,24,24,.05);pointer-events:none;transition:box-shadow .2s}
 .sup-thumb:hover::after,.sup-thumb:focus-visible::after{box-shadow:inset 0 0 0 2px var(--burgundy)}
 .sup-go{position:absolute;top:10px;right:10px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--burgundy);font-size:15px;font-weight:700;line-height:1;box-shadow:0 2px 10px rgba(24,24,24,.16);pointer-events:none}
+.sup-proof{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;margin:0;padding:14px 16px 16px;background:var(--rose)}
+.sup-proof-cap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 8px;width:100%;min-height:24px}
+.sup-proof-tag{display:inline-flex;align-items:center;gap:5px;min-height:24px;padding:0 10px 0 8px;border-radius:999px;background:var(--burgundy);color:#fff;font-size:11px;font-weight:700;letter-spacing:.04em;line-height:1.2;white-space:nowrap}
+.sup-proof-tag svg{flex:none;display:block}
+.sup-proof-hint{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;letter-spacing:.01em;color:var(--muted);white-space:nowrap}
+.sup-proof-hint svg{display:block}
+.sup-shot{display:block;width:100%;max-width:100%;margin:0;padding:0;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;line-height:0;cursor:zoom-in;box-shadow:0 6px 18px rgba(24,24,24,.10);transition:border-color .2s,box-shadow .2s}
+.sup-shot img{display:block;width:100%;height:auto}
+.sup-shot:hover{border-color:var(--burgundy);box-shadow:0 8px 22px rgba(141,35,56,.18)}
+.sup-feat .sup-shot{max-width:360px}
+.sup-doc{display:flex;flex-direction:column}
+.sup-doc .sup-proof{flex:1;border-bottom:1px solid var(--rose-d)}
+.sup-doc .sup-shot{width:min(100%,320px);margin-top:auto;margin-bottom:auto}
+@media(min-width:600px) and (max-width:899.98px){.sup-doc .sup-shot{width:min(100%,340px)}}
 .sup-body{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;padding:20px 18px 22px}
 @media(min-width:760px){.sup-body{padding:24px 26px 26px}}
-@media(min-width:900px){.sup-feat .sup-body{justify-content:center;gap:9px;padding:28px 34px}}
+@media(min-width:1180px){.sup-feat .sup-body{justify-content:center;gap:9px;padding:28px 30px}}
 .sup-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
 .sup-badge{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border:1px solid var(--burgundy);border-radius:999px;background:var(--rose);color:var(--burgundy);font-size:11px;font-weight:700;letter-spacing:.04em;line-height:1.2;white-space:nowrap}
 .sup-badge-on{background:var(--burgundy);border-color:var(--burgundy);color:#fff}
@@ -636,11 +655,6 @@ dialog::backdrop{background:rgba(18,15,15,.55)}
 .sup-link:hover{color:var(--burgundy-d)}
 .sup-link span{transition:transform .2s}
 .sup-link:hover span{transform:translateX(3px)}
-.sup-typo{display:flex;flex-direction:column;background:linear-gradient(180deg,#FBF7F6 0%,var(--rose) 100%);border-color:var(--rose-d)}
-.sup-mark{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:132px;padding:30px 16px 26px;border-bottom:1px solid var(--rose-d);text-align:center}
-.sup-mark b{display:block;font-family:var(--serif);font-size:clamp(28px,5.2vw,38px);font-weight:600;letter-spacing:.06em;line-height:1.05;color:var(--burgundy);white-space:nowrap}
-.sup-mark i{font-style:normal;font-family:var(--serif);font-size:11.5px;letter-spacing:.32em;font-weight:600;color:var(--muted);line-height:1.2}
-.sup-typo .sup-body{flex:1}
 </style>
 </head>
 <body id="top">
@@ -741,13 +755,22 @@ dialog::backdrop{background:rgba(18,15,15,.55)}
       <div class="sec-head">
         <div class="eyebrow">OFFICIAL SNS SUPPORTERS</div>
         <h2 id="supp-h">공식 SNS 서포터즈</h2>
-        <p class="sec-lead">뷰티 브랜드 공식 서포터즈로 선정되어 실제 리뷰 콘텐츠를 제작하고 있습니다. 여신티켓 「여신단 1기」는 1차 미션 포스팅까지 완료했습니다.</p>
+        <p class="sec-lead">뷰티 브랜드 공식 서포터즈로 선정되어 실제 리뷰 콘텐츠를 제작하고 있습니다. 여신티켓 「여신단 1기」는 1차 미션 포스팅까지 완료했습니다. 세 브랜드 모두 실제 선정·합격 문자를 인증 이미지로 함께 실었습니다.</p>
       </div>
       <div class="supp-grid">
         <article class="sup sup-feat reveal" aria-labelledby="sup-yeoshin-h">
           <div class="sup-pane">
             <a class="sup-thumb" href="https://m.blog.naver.com/poin2487/224534212996" target="_blank" rel="noopener" data-track="supporter_post" data-track-label="여신티켓 1기 1차 미션 포스팅" aria-label="여신티켓 1기 서포터즈 1차 미션 포스팅 보기 — 네이버 블로그 RUD EDIT (새 탭에서 열림)"><img src="assets/supporter_yeoshin_thumb.webp" width="900" height="900" loading="lazy" decoding="async" alt="여신티켓 1기 서포터즈 썸네일 — 뷰티도, 트렌드도 놓치지 않을게요! 여신티켓 1기 서포터즈 되었어요!"><span class="sup-go" aria-hidden="true">↗</span></a>
           </div>
+          <figure class="sup-proof sup-proof-feat">
+            <figcaption class="sup-proof-cap">
+              <span class="sup-proof-tag"><svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><path d="M2.6 8.4l3.3 3.3L13.4 4.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>선정 문자 인증</span>
+              <span class="sup-proof-hint"><svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5L9 7M2.5 13.5L7 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>크게 보기</span>
+            </figcaption>
+            <button class="zoom sup-shot" type="button" aria-label="여신티켓 여신단 1기 선정 안내 문자 인증 — 크게 보기">
+              <img src="assets/supporter_proof_yeoshin.webp" width="1080" height="1594" loading="lazy" decoding="async" alt="[여신티켓] 여신단 1기 선정 안내 문자 인증 — 여신티켓 공식 서포터즈 '여신단 1기'에 선정되신 것을 축하드립니다! 선정 채널: 네이버 블로그. 비공개 드라이브 링크 두 곳은 가림 처리.">
+            </button>
+          </figure>
           <div class="sup-body">
             <div class="sup-top">
               <span class="sup-badge sup-badge-on">선정 · 1차 미션 완료</span>
@@ -756,28 +779,44 @@ dialog::backdrop{background:rgba(18,15,15,.55)}
             <h3 id="sup-yeoshin-h">여신티켓 공식 서포터즈 「여신단 1기」</h3>
             <p class="sup-meta"><span class="sup-k">채널</span>네이버 블로그 (RUD EDIT)</p>
             <p class="sup-hi"><span class="sup-hi-ic" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11"><path d="M2.6 8.4l3.3 3.3L13.4 4.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>1차 미션 포스팅 완료!</p>
-            <p class="sup-desc">여신티켓 공식 서포터즈 「여신단 1기」에 선정되어 네이버 블로그 RUD EDIT에 1차 미션 포스팅을 발행했습니다. 썸네일을 누르면 실제 발행된 글로 바로 이동합니다.</p>
+            <p class="sup-desc">여신티켓 공식 서포터즈 「여신단 1기」에 선정되어 네이버 블로그 RUD EDIT에 1차 미션 포스팅을 발행했습니다. 썸네일을 누르면 실제 발행된 글로 바로 이동하고, 선정 문자 인증을 누르면 안내 문자 원문을 크게 볼 수 있습니다.</p>
             <a class="sup-link" href="https://m.blog.naver.com/poin2487/224534212996" target="_blank" rel="noopener" data-track="supporter_post" data-track-label="여신티켓 1차 미션 글 보기">발행 글 보기 <span aria-hidden="true">→</span></a>
           </div>
         </article>
 
-        <article class="sup sup-typo reveal" aria-labelledby="sup-gonggan-h">
-          <div class="sup-mark" aria-hidden="true"><b>[공간]</b><i>AESTHETIC</i></div>
+        <article class="sup sup-doc reveal" aria-labelledby="sup-gonggan-h">
+          <figure class="sup-proof">
+            <figcaption class="sup-proof-cap">
+              <span class="sup-proof-tag"><svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><path d="M2.6 8.4l3.3 3.3L13.4 4.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>합격 문자 인증</span>
+              <span class="sup-proof-hint"><svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5L9 7M2.5 13.5L7 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>크게 보기</span>
+            </figcaption>
+            <button class="zoom sup-shot" type="button" aria-label="에스테틱 [공간] 공식 서포터즈 4기 합격 문자·모집 포스터 인증 — 크게 보기">
+              <img src="assets/supporter_proof_gonggan.webp" width="846" height="1504" loading="lazy" decoding="async" alt="에스테틱 [공간] 공식 4기 서포터즈 모집 포스터와 합격 안내 문자 인증 — 안녕하세요 신희윤님:) 에스테틱 [공간]에서 모집중인 공식 서포터즈4기 활동 합격자 연락드렸습니다.">
+            </button>
+          </figure>
           <div class="sup-body">
-            <div class="sup-top"><span class="sup-badge">공식 선정</span></div>
+            <div class="sup-top"><span class="sup-badge">공식 선정</span><span class="sup-word">AESTHETIC [공간]</span></div>
             <h3 id="sup-gonggan-h">에스테틱 [공간] 공식 서포터즈 4기</h3>
             <p class="sup-meta"><span class="sup-k">활동 기간</span>2027.01.01 – 2027.12.31</p>
-            <p class="sup-desc">에스테틱 [공간] 4호점 오픈 확정 기념 공식 4기 서포터즈 선정 · 뷰티·스킨케어 리뷰 콘텐츠 제작</p>
+            <p class="sup-desc">에스테틱 [공간] 4호점 오픈 확정 기념 공식 4기 서포터즈 선정 · 뷰티·스킨케어 리뷰 콘텐츠 제작. 모집 포스터와 실제 합격 안내 문자를 그대로 실었습니다.</p>
           </div>
         </article>
 
-        <article class="sup sup-typo reveal" aria-labelledby="sup-blanclodeur-h">
-          <div class="sup-mark" aria-hidden="true"><b>BLANCLODEUR</b><i>블랑로더</i></div>
+        <article class="sup sup-doc reveal" aria-labelledby="sup-blanclodeur-h">
+          <figure class="sup-proof">
+            <figcaption class="sup-proof-cap">
+              <span class="sup-proof-tag"><svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><path d="M2.6 8.4l3.3 3.3L13.4 4.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>합격 문자 인증</span>
+              <span class="sup-proof-hint"><svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5L9 7M2.5 13.5L7 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>크게 보기</span>
+            </figcaption>
+            <button class="zoom sup-shot" type="button" aria-label="블랑로더 공식 서포터즈 1기 합격 안내 문자 인증 — 크게 보기">
+              <img src="assets/supporter_proof_blanclodeur.webp" width="1035" height="1571" loading="lazy" decoding="async" alt="[블랑로더] 서포터즈 1기 합격 안내 문자 인증 — 블랑로더 서포터즈 1기에 합격하신 것을 진심으로 축하드립니다! @blanclodeur.official 인스타그램 · 블랑로더 드림. 신청 링크는 가림 처리.">
+            </button>
+          </figure>
           <div class="sup-body">
-            <div class="sup-top"><span class="sup-badge">공식 선정</span></div>
+            <div class="sup-top"><span class="sup-badge">공식 선정</span><span class="sup-word">BLANCLODEUR</span></div>
             <h3 id="sup-blanclodeur-h">블랑로더(BLANCLODEUR) 공식 서포터즈 1기</h3>
             <p class="sup-meta"><span class="sup-k">채널</span>인스타그램 · 콘텐츠 제작 (@blanclodeur.official)</p>
-            <p class="sup-desc">블랑로더 브랜드 공식 서포터즈 1기 합격 · 제품 리뷰 및 2차 활용 콘텐츠 제작 참여</p>
+            <p class="sup-desc">블랑로더 브랜드 공식 서포터즈 1기 합격 · 제품 리뷰 및 2차 활용 콘텐츠 제작 참여. 실제 합격 안내 문자 원문을 그대로 실었습니다.</p>
           </div>
         </article>
       </div>
@@ -1676,7 +1715,7 @@ dialog::backdrop{background:rgba(18,15,15,.55)}
     lbcap.textContent = img.getAttribute('alt') || '';
     var nw = img.naturalWidth || parseFloat(img.getAttribute('width')) || 1;
     var nh = img.naturalHeight || parseFloat(img.getAttribute('height')) || 1;
-    lb.classList.toggle('tall', (nh / nw) > 1.7);
+    lb.classList.toggle('tall', (nh / nw) > 1.7 || z.classList.contains('sup-shot'));
     lbbody.appendChild(img);
     if(!lb.open) lb.showModal();
     lbbody.scrollTop = 0;
