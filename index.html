@@ -602,6 +602,45 @@ dialog::backdrop{background:rgba(18,15,15,.55)}
 .pnote>b{display:block;font-size:14px;font-weight:600;letter-spacing:-.02em}
 .pnote .dot-list{margin-top:8px}
 .citem .btn+.clink{margin-top:-6px}
+/* ---------- 2026-12-31: OFFICIAL SNS SUPPORTERS (공식 SNS 서포터즈) ---------- */
+.supp{border-top:1px solid var(--line)}
+.supp-grid{display:grid;gap:14px}
+@media(min-width:760px){.supp-grid{gap:18px}}
+@media(min-width:900px){.supp-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}}
+.sup{min-width:0;border:1px solid var(--line);border-radius:3px;background:var(--white);overflow:hidden}
+.sup-feat{display:grid}
+@media(min-width:900px){.supp-grid>.sup-feat{grid-column:1 / -1;grid-template-columns:clamp(260px,27vw,340px) minmax(0,1fr)}}
+.sup-pane{display:flex;align-items:center;justify-content:center;min-width:0;background:var(--rose);border-bottom:1px solid var(--line2)}
+@media(min-width:900px){.sup-pane{border-bottom:0;border-right:1px solid var(--line2)}}
+.sup-thumb{position:relative;display:block;width:100%;aspect-ratio:1 / 1;overflow:hidden;line-height:0;background:var(--rose)}
+@media(max-width:899.98px){.sup-thumb{max-width:420px}}
+.sup-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.sup-thumb::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(24,24,24,.04);pointer-events:none;transition:box-shadow .2s}
+.sup-thumb:hover::after,.sup-thumb:focus-visible::after{box-shadow:inset 0 0 0 2px var(--burgundy)}
+.sup-go{position:absolute;top:10px;right:10px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--burgundy);font-size:15px;font-weight:700;line-height:1;box-shadow:0 2px 10px rgba(24,24,24,.16);pointer-events:none}
+.sup-body{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;padding:20px 18px 22px}
+@media(min-width:760px){.sup-body{padding:24px 26px 26px}}
+@media(min-width:900px){.sup-feat .sup-body{justify-content:center;gap:9px;padding:28px 34px}}
+.sup-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.sup-badge{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border:1px solid var(--burgundy);border-radius:999px;background:var(--rose);color:var(--burgundy);font-size:11px;font-weight:700;letter-spacing:.04em;line-height:1.2;white-space:nowrap}
+.sup-badge-on{background:var(--burgundy);border-color:var(--burgundy);color:#fff}
+.sup-word{font-family:var(--serif);font-size:12px;letter-spacing:.22em;font-weight:600;color:var(--muted);line-height:1.2}
+.sup h3{font-size:clamp(19px,4.6vw,24px);font-weight:600;letter-spacing:-.03em;line-height:1.34;color:var(--ink);text-wrap:balance}
+.sup-feat h3{font-size:clamp(21px,5vw,29px)}
+.sup-meta{font-size:12.5px;line-height:1.55;color:var(--muted);letter-spacing:-.005em}
+.sup-k{display:inline-block;margin-right:7px;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--burgundy);vertical-align:1px}
+.sup-hi{display:inline-flex;align-items:center;gap:8px;font-size:clamp(16px,4.2vw,20px);font-weight:700;letter-spacing:-.02em;line-height:1.35;color:var(--burgundy)}
+.sup-hi-ic{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--burgundy);color:#fff}
+.sup-desc{font-size:14.5px;line-height:1.7;color:#3a3634;word-break:keep-all}
+.sup-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:2px;font-size:13.5px;font-weight:700;color:var(--burgundy);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;transition:color .2s}
+.sup-link:hover{color:var(--burgundy-d)}
+.sup-link span{transition:transform .2s}
+.sup-link:hover span{transform:translateX(3px)}
+.sup-typo{display:flex;flex-direction:column;background:linear-gradient(180deg,#FBF7F6 0%,var(--rose) 100%);border-color:var(--rose-d)}
+.sup-mark{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:132px;padding:30px 16px 26px;border-bottom:1px solid var(--rose-d);text-align:center}
+.sup-mark b{display:block;font-family:var(--serif);font-size:clamp(28px,5.2vw,38px);font-weight:600;letter-spacing:.06em;line-height:1.05;color:var(--burgundy);white-space:nowrap}
+.sup-mark i{font-style:normal;font-family:var(--serif);font-size:11.5px;letter-spacing:.32em;font-weight:600;color:var(--muted);line-height:1.2}
+.sup-typo .sup-body{flex:1}
 </style>
 </head>
 <body id="top">
@@ -693,6 +732,54 @@ dialog::backdrop{background:rgba(18,15,15,.55)}
           <span>체험단·협찬 리뷰 실무 경험</span>
           <em>화해 리뷰 56건(누적 조회 12,005회 · 상위 5%) · 쿠팡 체험단 108건 · 글로우픽 88건 · 지그재그·디너의 여왕·레뷰 등 누적 250여 건</em>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec supp" id="supporters" aria-labelledby="supp-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">OFFICIAL SNS SUPPORTERS</div>
+        <h2 id="supp-h">공식 SNS 서포터즈</h2>
+        <p class="sec-lead">뷰티 브랜드 공식 서포터즈로 선정되어 실제 리뷰 콘텐츠를 제작하고 있습니다. 여신티켓 「여신단 1기」는 1차 미션 포스팅까지 완료했습니다.</p>
+      </div>
+      <div class="supp-grid">
+        <article class="sup sup-feat reveal" aria-labelledby="sup-yeoshin-h">
+          <div class="sup-pane">
+            <a class="sup-thumb" href="https://m.blog.naver.com/poin2487/224534212996" target="_blank" rel="noopener" data-track="supporter_post" data-track-label="여신티켓 1기 1차 미션 포스팅" aria-label="여신티켓 1기 서포터즈 1차 미션 포스팅 보기 — 네이버 블로그 RUD EDIT (새 탭에서 열림)"><img src="assets/supporter_yeoshin_thumb.webp" width="900" height="900" loading="lazy" decoding="async" alt="여신티켓 1기 서포터즈 썸네일 — 뷰티도, 트렌드도 놓치지 않을게요! 여신티켓 1기 서포터즈 되었어요!"><span class="sup-go" aria-hidden="true">↗</span></a>
+          </div>
+          <div class="sup-body">
+            <div class="sup-top">
+              <span class="sup-badge sup-badge-on">선정 · 1차 미션 완료</span>
+              <span class="sup-word">YEOSHIN TICKET</span>
+            </div>
+            <h3 id="sup-yeoshin-h">여신티켓 공식 서포터즈 「여신단 1기」</h3>
+            <p class="sup-meta"><span class="sup-k">채널</span>네이버 블로그 (RUD EDIT)</p>
+            <p class="sup-hi"><span class="sup-hi-ic" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11"><path d="M2.6 8.4l3.3 3.3L13.4 4.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>1차 미션 포스팅 완료!</p>
+            <p class="sup-desc">여신티켓 공식 서포터즈 「여신단 1기」에 선정되어 네이버 블로그 RUD EDIT에 1차 미션 포스팅을 발행했습니다. 썸네일을 누르면 실제 발행된 글로 바로 이동합니다.</p>
+            <a class="sup-link" href="https://m.blog.naver.com/poin2487/224534212996" target="_blank" rel="noopener" data-track="supporter_post" data-track-label="여신티켓 1차 미션 글 보기">발행 글 보기 <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="sup sup-typo reveal" aria-labelledby="sup-gonggan-h">
+          <div class="sup-mark" aria-hidden="true"><b>[공간]</b><i>AESTHETIC</i></div>
+          <div class="sup-body">
+            <div class="sup-top"><span class="sup-badge">공식 선정</span></div>
+            <h3 id="sup-gonggan-h">에스테틱 [공간] 공식 서포터즈 4기</h3>
+            <p class="sup-meta"><span class="sup-k">활동 기간</span>2027.01.01 – 2027.12.31</p>
+            <p class="sup-desc">에스테틱 [공간] 4호점 오픈 확정 기념 공식 4기 서포터즈 선정 · 뷰티·스킨케어 리뷰 콘텐츠 제작</p>
+          </div>
+        </article>
+
+        <article class="sup sup-typo reveal" aria-labelledby="sup-blanclodeur-h">
+          <div class="sup-mark" aria-hidden="true"><b>BLANCLODEUR</b><i>블랑로더</i></div>
+          <div class="sup-body">
+            <div class="sup-top"><span class="sup-badge">공식 선정</span></div>
+            <h3 id="sup-blanclodeur-h">블랑로더(BLANCLODEUR) 공식 서포터즈 1기</h3>
+            <p class="sup-meta"><span class="sup-k">채널</span>인스타그램 · 콘텐츠 제작 (@blanclodeur.official)</p>
+            <p class="sup-desc">블랑로더 브랜드 공식 서포터즈 1기 합격 · 제품 리뷰 및 2차 활용 콘텐츠 제작 참여</p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
